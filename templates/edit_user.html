@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User - Eduwell</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-family: 'Segoe UI', sans-serif; min-height: 100vh; color: #333; font-size: 18px; }
+        .navbar { background: rgba(255, 255, 255, 0.15) !important; backdrop-filter: blur(15px); padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .navbar-brand img { height: 90px; width: auto; object-fit: contain; margin-right: 15px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+        .nav-link { color: white !important; font-weight: 700 !important; font-size: 1.25rem !important; margin: 0 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); text-transform: uppercase; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #ffd700 !important; transform: translateY(-2px); }
+        .card { background: rgba(255, 255, 255, 0.95); border: none; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); padding: 30px; }
+        h1 { color: white; font-weight: 800; font-size: 3rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.4); margin-bottom: 30px; }
+        .form-control-lg, .form-select-lg { border-radius: 15px; padding: 15px; font-size: 1.2rem; }
+        .btn-lg { border-radius: 50px; padding: 12px 30px; font-weight: 800; text-transform: uppercase; }
+        .btn-primary { background: linear-gradient(45deg, #4facfe, #00f2fe); border: none; }
+        .btn-secondary { border: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid align-items-center">
+            <a class="navbar-brand p-0" href="#">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Eduwell Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/">Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/register_page">Register</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/courses_page">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/counseling_page">QR Scanner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/attendance_log">Logs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/report_page">Report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-warning" href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="text-center">✏️ Edit User Details</h1>
+        <div class="card shadow-lg mx-auto" style="max-width: 700px;">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold fs-5">Name</label>
+                        <input type="text" class="form-control form-control-lg" name="name" value="{{ user[1] }}" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold fs-5">Counseling Status</label>
+                        <select class="form-select form-select-lg" name="counseling_status">
+                            <option value="Pending" {% if user[2] == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Completed" {% if user[2] == 'Completed' %}selected{% endif %}>Completed</option>
+                            <option value="In Progress" {% if user[2] == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold fs-5">Course</label>
+                        <select class="form-select form-select-lg" name="course_id">
+                            <option value="">-- Select a Course --</option>
+                            {% for course in courses %}
+                                <option value="{{ course[0] }}" {% if user[3] == course[0] %}selected{% endif %}>{{ course[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-3 mt-5">
+                        <a href="/dashboard" class="btn btn-secondary btn-lg px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+instance/
+.vscode/
+institute.db
+venv/
+*.pyc
